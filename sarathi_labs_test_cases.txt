@@ -1,0 +1,138 @@
+================================================================
+File 1: src/utils/index.test.ts
+================================================================
+import { describe, it, expect } from "vitest";
+import { getMachineStats, isTemperatureHigh } from "./index";
+import { Machine } from "@/types";
+
+describe("Utils", () => {
+  describe("getMachineStats", () => {
+    it("should calculate correct stats based on machine array", () => {
+      const machines = [
+        { id: "1", status: "online", attentionRequired: false },
+        { id: "2", status: "offline", attentionRequired: true },
+        { id: "3", status: "online", attentionRequired: true },
+      ] as Machine[];
+
+      const stats = getMachineStats(machines);
+      expect(stats.total).toBe(3);
+      expect(stats.online).toBe(2);
+      expect(stats.offline).toBe(1);
+      expect(stats.attention).toBe(2);
+    });
+  });
+
+  describe("isTemperatureHigh", () => {
+    it("should return true for temperature > 8", () => {
+      expect(isTemperatureHigh(9)).toBe(true);
+      expect(isTemperatureHigh(8.1)).toBe(true);
+    });
+
+    it("should return false for temperature <= 8", () => {
+      expect(isTemperatureHigh(8)).toBe(false);
+      expect(isTemperatureHigh(7)).toBe(false);
+      expect(isTemperatureHigh(-5)).toBe(false);
+    });
+  });
+});
+
+================================================================
+File 2: src/components/ui/button.test.tsx
+================================================================
+import { render, screen, fireEvent } from "@testing-library/react";
+import { describe, it, expect, vi } from "vitest";
+import { Button } from "./button";
+
+describe("Button", () => {
+  it("renders correctly", () => {
+    render(<Button>Click me</Button>);
+    expect(screen.getByText("Click me")).toBeInTheDocument();
+  });
+
+  it("handles click events", () => {
+    const handleClick = vi.fn();
+    render(<Button onClick={handleClick}>Click me</Button>);
+    fireEvent.click(screen.getByText("Click me"));
+    expect(handleClick).toHaveBeenCalledTimes(1);
+  });
+
+  it("applies variant classes correctly", () => {
+    render(<Button variant="destructive">Delete</Button>);
+    const button = screen.getByText("Delete");
+    expect(button).toHaveClass("bg-red-600");
+  });
+});
+
+================================================================
+File 3: src/components/ui/badge.test.tsx
+================================================================
+import { render, screen } from "@testing-library/react";
+import { describe, it, expect } from "vitest";
+import { Badge } from "./badge";
+
+describe("Badge", () => {
+  it("renders correctly", () => {
+    render(<Badge>Status</Badge>);
+    expect(screen.getByText("Status")).toBeInTheDocument();
+  });
+
+  it("applies default variant correctly", () => {
+    render(<Badge>Default</Badge>);
+    const badge = screen.getByText("Default");
+    expect(badge).toHaveClass("bg-violet-100");
+  });
+
+  it("applies success variant correctly", () => {
+    render(<Badge variant="success">Success</Badge>);
+    const badge = screen.getByText("Success");
+    expect(badge).toHaveClass("bg-emerald-100");
+  });
+});
+
+================================================================
+File 4: src/components/ui/progress-bar.test.tsx
+================================================================
+import { render } from "@testing-library/react";
+import { describe, it, expect } from "vitest";
+import { ProgressBar } from "./progress-bar";
+
+describe("ProgressBar", () => {
+  it("renders correctly", () => {
+    const { container } = render(<ProgressBar value={50} />);
+    const bar = container.querySelector(".bg-amber-500");
+    expect(bar).toBeInTheDocument();
+    expect(bar).toHaveStyle("width: 50%");
+  });
+
+  it("clamps value to 100", () => {
+    const { container } = render(<ProgressBar value={150} />);
+    const bar = container.querySelector(".bg-emerald-500");
+    expect(bar).toHaveStyle("width: 100%");
+  });
+
+  it("shows label when showLabel is true", () => {
+    const { getByText } = render(<ProgressBar value={75} showLabel />);
+    expect(getByText("75%")).toBeInTheDocument();
+  });
+});
+
+================================================================
+File 5: src/components/dashboard/stats-card.test.tsx
+================================================================
+import { render, screen } from "@testing-library/react";
+import { describe, it, expect } from "vitest";
+import { StatsCard } from "./stats-card";
+import { Activity } from "lucide-react";
+
+describe("StatsCard", () => {
+  it("renders title and value correctly", () => {
+    render(<StatsCard title="Total Users" value={1234} icon={Activity} />);
+    expect(screen.getByText("Total Users")).toBeInTheDocument();
+    expect(screen.getByText("1234")).toBeInTheDocument();
+  });
+
+  it("renders trend if provided", () => {
+    render(<StatsCard title="Sales" value={500} icon={Activity} trend="+5%" />);
+    expect(screen.getByText("+5%")).toBeInTheDocument();
+  });
+});

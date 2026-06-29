@@ -1,0 +1,14 @@
+> sarathi-labs@0.0.0 test
+> vitest
+
+ RUN  v4.1.9 C:/Users/Maneeth/OneDrive/Desktop/sarathi labs
+
+ ✓ src/components/ui/badge.test.tsx (3 tests)
+ ✓ src/components/ui/button.test.tsx (3 tests)
+ ✓ src/components/dashboard/stats-card.test.tsx (2 tests)
+ ✓ src/components/ui/progress-bar.test.tsx (3 tests)
+ ✓ src/utils/index.test.ts (3 tests)
+
+ Test Files  5 passed (5)
+      Tests  14 passed (14)
+   Duration  3.87s
